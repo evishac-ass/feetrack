@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pending Fees Students</title>
+
+<style>
+/* 🌄 FULL PAGE BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: url("https://images.unsplash.com/photo-1560448204-e02f11c3d0e2") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* 🌑 DARK OVERLAY FOR READABILITY */
+.overlay {
+    background: rgba(0,0,0,0.6);
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+/* 🏫 CONTAINER */
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* 🎨 TITLE */
+h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+/* 🔙 BACK BUTTON */
+.btn {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 12px 20px;
+    background: #5f9cff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+}
+
+.btn:hover {
+    background: #3d7ee8;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* 📊 TABLE CARD */
+.table-card {
+    overflow-x: auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TABLE STYLING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+    padding: 14px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ROW HOVER */
+tr:hover {
+    background: #f1f1f1;
+    cursor: pointer;
+}
+
+/* PAID / PENDING COLORS */
+.paid {
+    color: green;
+    font-weight: bold;
+}
+
+.pending {
+    color: red;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    table, th, td {
+        font-size: 14px;
+    }
+    .btn {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+    <div class="container">
+
+        <a href="{% url 'dashboard' %}" class="btn">⬅ Back to Dashboard</a>
+
+        <h2>Pending Fees Students</h2>
+
+        <div class="table-card">
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Paid Fees</th>
+                    <th>Pending Fees</th>
+                </tr>
+
+                {% for s in pending_list %}
+                <tr>
+                    <td>{{ s.student.name }}</td>
+                    <td class="paid">₹ {{ s.paid }}</td>
+                    <td class="pending">₹ {{ s.pending }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

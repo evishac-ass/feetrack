@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+text-align:center;
+padding-top:100px;
+}
+
+.box{
+background:white;
+width:400px;
+margin:auto;
+padding:30px;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+a{
+display:block;
+margin:15px;
+text-decoration:none;
+background:#3498db;
+color:white;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Welcome {{ name }}</h2>
+
+<a href="/student-fee-status/">View Fee Status</a>
+
+<a href="/logout/">Logout</a>
+
+</div>
+
+</body>
+</html>

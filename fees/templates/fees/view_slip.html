@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipt</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(to right, #e3f2fd, #ffffff);
+        }
+
+        .receipt {
+            width: 450px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #2e7d32);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+        }
+
+        .info div {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .info div:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #555;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .amount {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .amount h1 {
+            margin: 0;
+            color: #4CAF50;
+            font-size: 32px;
+        }
+
+        .status {
+            text-align: center;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .btn {
+            display: block;
+            width: 85%;
+            margin: 15px auto;
+            padding: 12px;
+            border: none;
+            background: linear-gradient(135deg, #4CAF50, #2e7d32);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .btn {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <div class="header">
+        <h2>Payment Receipt</h2>
+        <p>Bright Future Public School</p>
+    </div>
+
+    <div class="content">
+
+        <div class="info">
+            <div>
+                <span class="label">Receipt No</span>
+                <span class="value">#{{ payment.id }}</span>
+            </div>
+            <div>
+                <span class="label">Student</span>
+                <span class="value">{{ payment.student.name }}</span>
+            </div>
+            <div>
+                <span class="label">Fee Type</span>
+                <span class="value">{{ payment.fee_type.name }}</span>
+            </div>
+            <div>
+                <span class="label">Date</span>
+                <span class="value">{{ payment.payment_date|date:"F j, Y" }}</span>
+            </div>
+        </div>
+
+        <div class="amount">
+            <p>Total Paid</p>
+            <h1>₹{{ payment.amount }}</h1>
+        </div>
+
+        <div class="status">
+            ✔ Payment Successful
+        </div>
+
+    </div>
+
+    {% comment %} <div class="footer">
+        Thank you for your payment 🙏
+    </div> {% endcomment %}
+
+    <button class="btn" onclick="window.print()">Print Receipt</button>
+
+</div>
+
+</body>
+</html>

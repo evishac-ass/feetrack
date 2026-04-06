@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FeeTrack Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image:url("https://images.unsplash.com/photo-1497493292307-31c376b6e479");
+    background-size:cover;
+    background-position:center;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.6);
+    min-height:100vh;
+    display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:220px;
+    background:#1e2a38;
+    padding-top:30px;
+    color:white;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar a:hover{
+    background:#34495e;
+}
+
+/* Main content */
+
+.main{
+    flex:1;
+    padding:40px;
+    color:white;
+}
+
+.title{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+/* Cards */
+
+.cards{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    color:#333;
+    padding:25px;
+    width:220px;
+    border-radius:10px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.number{
+    font-size:30px;
+    font-weight:bold;
+    color:#5f9cff;
+}
+
+/* Student table */
+
+.table-box{
+    margin-top:40px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    color:black;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+table th{
+    background:#2c3e50;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>FeeTrack</h2>
+<a href="{% url 'home' %}" class="btn">🏠 Home</a>
+<a href="/students/">Students List</a>
+<a href="{% url 'fee_types' %}">Fee Types</a>
+<a href="{% url 'payment_records' %}">Payment Records</a>
+{% comment %} <a href="{% url 'student_fee_status' %}">Student Fee Status</a> {% endcomment %}
+<a href="{% url 'pending_students' %}">Pending Fee</a>
+<a href="{% url 'reports' %}">Reports</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="title">Dashboard</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Students</h3>
+<div class="number">{{ total_students }}</div>
+</div>
+
+<div class="card">
+<h3>Total Fees</h3>
+<div class="number">₹ {{ total_fees }}</div>
+</div>
+
+<div class="card">
+<h3>Paid Fees</h3>
+<div class="number">₹ {{ total_paid }}</div>
+</div>
+
+<div class="card">
+<h3>Pending Fees</h3>
+<div class="number">₹ {{ total_pending }}</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

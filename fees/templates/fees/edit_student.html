@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Student</title>
+
+<style>
+
+/* 🔥 BACKGROUND */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* OVERLAY */
+.overlay{
+    background: rgba(0,0,0,0.75);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* TOP BUTTONS */
+.top-bar{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.top-bar a{
+    text-decoration:none;
+    color:white;
+    padding:10px 20px;
+    margin:5px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.back-btn{
+    background:#6c757d;
+}
+.back-btn:hover{
+    background:#495057;
+}
+
+.dashboard-btn{
+    background:#5f9cff;
+}
+.dashboard-btn:hover{
+    background:#3d7ee8;
+}
+
+/* FORM CARD */
+.form-card{
+    max-width:700px;
+    margin:auto;
+    background: rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* FORM GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* FULL WIDTH */
+.full{
+    grid-column:1 / 3;
+}
+
+/* INPUT */
+input, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+input:focus, textarea:focus{
+    border-color:#5f9cff;
+    outline:none;
+}
+
+/* RADIO */
+.radio-group{
+    grid-column:1 / 3;
+}
+
+/* IMAGE */
+.profile-img{
+    display:block;
+    margin:auto;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+/* BUTTON */
+.submit-btn{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    width:100%;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1e7e34;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- TOP NAV -->
+<div class="top-bar">
+    <a href="{% url 'students' %}" class="back-btn">⬅ Back</a>
+    <a href="{% url 'dashboard' %}" class="dashboard-btn">🏠 Dashboard</a>
+</div>
+
+<div class="form-card">
+
+<h2>✏️ Edit Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="form-grid">
+
+<input type="text" name="student_id" value="{{ student.student_id }}" placeholder="Student ID">
+
+<input type="text" name="name" value="{{ student.name }}" placeholder="Name">
+
+<input type="text" name="class_name" value="{{ student.student_class }}" placeholder="Class">
+
+<input type="text" name="section" value="{{ student.section }}" placeholder="Section">
+
+<div class="radio-group">
+Gender:
+<input type="radio" name="gender" value="Male" {% if student.gender == "Male" %}checked{% endif %}> Male
+<input type="radio" name="gender" value="Female" {% if student.gender == "Female" %}checked{% endif %}> Female
+</div>
+
+<input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}">
+
+<input type="text" name="phone" value="{{ student.phone }}" placeholder="Phone">
+
+<input type="text" name="parent_name" value="{{ student.parent_name }}" placeholder="Parent Name">
+
+<input type="text" name="parent_phone" value="{{ student.parent_phone }}" placeholder="Parent Phone">
+
+<input type="text" name="admission_no" value="{{ student.admission_no }}" placeholder="Admission No">
+
+<input type="date" name="admission_date" value="{{ student.admission_date|date:'Y-m-d' }}">
+
+<textarea name="address" class="full" placeholder="Address">{{ student.address }}</textarea>
+
+<div class="full" style="text-align:center;">
+
+{% if student.photo %}
+    <img src="{{ student.photo.url }}" width="100" height="100" class="profile-img">
+{% endif %}
+
+<input type="file" name="photo">
+
+</div>
+
+<div class="full">
+<button type="submit" class="submit-btn">💾 Update</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

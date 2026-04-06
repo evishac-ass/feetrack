@@ -1,0 +1,33 @@
+<h2>Fee Payment</h2>
+
+Student : {{student.name}}
+
+<form method="POST">
+{% csrf_token %}
+
+Fee Type
+<select name="fee_type">
+
+{% for f in fee_types %}
+<option value="{{f.id}}">
+{{f.name}} - ₹{{f.amount}}
+</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+Amount
+<input type="number" name="amount">
+
+<br><br>
+
+Payment Date
+<input type="date" name="date">
+
+<br><br>
+
+<button type="submit">Pay Fee</button>
+
+</form>

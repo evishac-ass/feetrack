@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Fee Status</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    margin-top:40px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f1f1f1;
+}
+
+.paid{
+    color:green;
+    font-weight:bold;
+}
+
+.pending{
+    color:red;
+    font-weight:bold;
+}
+.back-btn{
+    background:#2196F3;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.back-btn:hover{
+    background:#0b7dda;
+}
+
+</style>
+
+</head>
+
+<body>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard/" class="back-btn">← Back to Dashboard</a>
+</div>
+<div class="container">
+
+<h2>Student Fee Status</h2>
+
+<table>
+
+<tr>
+<th>Student Name</th>
+<th>Paid Fees</th>
+<th>Pending Fees</th>
+</tr>
+
+<tr>
+<td>Evisha</td>
+<td class="paid">₹ 2500</td>
+<td class="pending">₹ 6000</td>
+</tr>
+
+
+</table>
+
+</div>
+
+</body>
+</html>

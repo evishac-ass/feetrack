@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Payment</title>
+</head>
+<body>
+
+<h2>Fee Payment for {{ student.name }}</h2>
+
+<p>Total Fee: ₹{{ fee.total_fee }}</p>
+<p>Paid Fee: ₹{{ fee.paid_fee }}</p>
+<p>Due Fee: ₹{{ fee.due_fee }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Enter Amount to Pay:</label><br>
+    <input type="number" name="paid_fee" step="0.01" required><br><br>
+    <button type="submit">Pay Fee</button>
+</form>
+
+<br>
+<a href="{% url 'students' %}">Back to Students List</a>
+
+</body>
+</html>

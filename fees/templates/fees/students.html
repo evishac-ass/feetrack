@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+    background-size:cover;
+}
+
+/* overlay */
+.overlay{
+    background:rgba(0,0,0,0.7);
+    min-height:100vh;
+    padding:30px;
+}
+
+/* heading */
+h2{
+    text-align:center;
+    color:white;
+}
+
+/* top buttons */
+.top-buttons{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.top-buttons a{
+    display:inline-block;
+    padding:10px 20px;
+    margin:5px;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+}
+
+/* back button */
+.back-btn{
+    background:#888;
+}
+
+.back-btn:hover{
+    background:#555;
+}
+
+/* add button */
+.add-btn{
+    background:#28a745;
+}
+
+.add-btn:hover{
+    background:#1e7e34;
+}
+
+/* class buttons */
+.class-buttons{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.class-buttons a{
+    display:inline-block;
+    background:#5f9cff;
+    color:white;
+    padding:10px 18px;
+    margin:5px;
+    border-radius:6px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.class-buttons a:hover{
+    background:#3d7ee8;
+}
+
+/* card container */
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+/* card */
+.student-card{
+    width:220px;
+    background:white;
+    color:#333;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.student-card:hover{
+    transform:translateY(-5px);
+}
+
+/* image */
+.student-card img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* view button */
+.view-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#5f9cff;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.view-btn:hover{
+    background:#3d7ee8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2>Student List</h2>
+
+<!-- ✅ TOP BUTTONS -->
+<div class="top-buttons">
+
+    <a href="/dashboard/" class="back-btn">Back</a>
+
+    <a href="{% url 'add_student' %}" class="add-btn">➕ Add Student</a>
+
+</div>
+
+<!-- ✅ CLASS FILTER -->
+<div class="class-buttons">
+
+    <a href="{% url 'class_students' 1 %}">1st Standard</a>
+    <a href="{% url 'class_students' 2 %}">2nd Standard</a>
+    <a href="{% url 'class_students' 3 %}">3rd Standard</a>
+    <a href="{% url 'class_students' 4 %}">4th Standard</a>
+    <a href="{% url 'class_students' 5 %}">5th Standard</a>
+
+</div>
+
+<!-- ✅ STUDENT CARDS -->
+<div class="card-container">
+
+{% for s in data %}
+
+<div class="student-card">
+
+    {% if s.photo %}
+        <img src="{{ s.photo.url }}">
+    {% else %}
+        <img src="{% static 'default_user.png' %}">
+    {% endif %}
+
+    <h3>{{s.name}}</h3>
+    <p>Class {{s.student_class}} - {{s.section}}</p>
+
+    <a href="{% url 'student_detail' s.id %}" class="view-btn">
+        View Details
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

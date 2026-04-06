@@ -1,0 +1,15 @@
+<h2>Edit Fee Type</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+Fee Name
+<input type="text" name="fee_name" value="{{fee.fee_name}}"><br><br>
+
+Amount
+<input type="number" name="amount" value="{{fee.amount}}"><br><br>
+
+<button type="submit">Update</button>
+
+</form>

@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Details</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+    background-size:cover;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.7);
+    min-height:100vh;
+    padding:40px;
+    color:white;
+}
+
+.card{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    color:#333;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+}
+
+.card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.info{
+    text-align:left;
+    margin-top:20px;
+}
+
+.info p{
+    margin:8px 0;
+}
+
+.btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+    margin:5px;
+    display:inline-block;
+}
+
+.edit{ background:green; }
+.delete{ background:red; }
+.back{ background:#5f9cff; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="card">
+
+{% if student.photo %}
+<img src="{{ student.photo.url }}">
+{% else %}
+<img src="{% static 'default_user.png' %}">
+{% endif %}
+
+<h2>{{student.name}}</h2>
+
+<div class="info">
+<p><b>Class:</b> {{student.student_class}}</p>
+<p><b>Section:</b> {{student.section}}</p>
+<p><b>Phone:</b> {{student.phone}}</p>
+<p><b>Parent:</b> {{student.parent_name}}</p>
+<p><b>Address:</b> {{student.address}}</p>
+</div>
+
+<br>
+
+<a href="{% url 'edit_student' student.id %}" class="btn edit">Edit</a>
+
+<a href="{% url 'delete_student' student.id %}" 
+class="btn delete"
+onclick="return confirm('Delete?')">Delete</a>
+
+<a href="{% url 'students' %}" class="btn back">Back</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

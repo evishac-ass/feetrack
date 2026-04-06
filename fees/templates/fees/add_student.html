@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Student</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+    background-size: cover;
+    background-position: center;
+}
+
+/* overlay */
+.overlay{
+    background: rgba(0,0,0,0.7);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* top buttons */
+.top-bar{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.top-bar a{
+    display:inline-block;
+    padding:10px 20px;
+    margin:5px;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+/* back */
+.back-btn{
+    background:#6c757d;
+}
+.back-btn:hover{
+    background:#495057;
+}
+
+/* dashboard */
+.dashboard-btn{
+    background:#5f9cff;
+}
+.dashboard-btn:hover{
+    background:#3d7ee8;
+}
+
+/* card */
+.form-card{
+    background: rgba(255,255,255,0.95);
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* heading */
+h2{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* button */
+.btn-custom{
+    background:#28a745;
+    color:white;
+    border-radius:8px;
+}
+
+.btn-custom:hover{
+    background:#1e7e34;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- ✅ TOP NAV -->
+<div class="top-bar">
+
+    <a href="{% url 'students' %}" class="back-btn">⬅ Back</a>
+
+    <a href="{% url 'dashboard' %}" class="dashboard-btn">🏠 Dashboard</a>
+
+</div>
+
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="form-card">
+
+<h2>➕ Add Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Student ID</label>
+<input type="text" name="sid" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Name</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Class</label>
+<input type="number" name="class" class="form-control" min="1" max="12" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Section</label>
+<input type="text" name="section" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Gender</label>
+<select name="gender" class="form-control">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Date of Birth</label>
+<input type="date" name="dob" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Phone</label>
+<input type="text" name="phone" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Parent Name</label>
+<input type="text" name="parent_name" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Parent Phone</label>
+<input type="text" name="parent_phone" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Admission No</label>
+<input type="text" name="admission_no" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Admission Date</label>
+<input type="date" name="admission_date" class="form-control">
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Address</label>
+<textarea name="address" class="form-control"></textarea>
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Photo</label>
+<input type="file" name="photo" class="form-control">
+</div>
+
+</div>
+
+<div class="text-center">
+<button type="submit" class="btn btn-custom px-5">💾 Save</button>
+</div>
+
+</form>
+
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

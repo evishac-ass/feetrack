@@ -1,0 +1,145 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Fee Type</title>
+
+<style>
+
+/* 🔥 BACKGROUND IMAGE */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* DARK OVERLAY */
+.overlay{
+    background: rgba(0,0,0,0.75);
+    height: 100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* TOP BUTTONS */
+.top-bar{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.top-bar a{
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    margin:5px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+/* BACK */
+.back-btn{
+    background:#6c757d;
+}
+.back-btn:hover{
+    background:#495057;
+}
+
+/* DASHBOARD */
+.dashboard-btn{
+    background:#5f9cff;
+}
+.dashboard-btn:hover{
+    background:#3d7ee8;
+}
+
+/* FORM CARD */
+.form-container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    width: 350px;
+    text-align: center;
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #5f9cff;
+    box-shadow: 0 0 5px rgba(95,156,255,0.5);
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e7e34;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- ✅ TOP NAV -->
+<div class="top-bar">
+
+    <a href="{% url 'fee_types' %}" class="back-btn">⬅ Back</a>
+
+    <a href="{% url 'dashboard' %}" class="dashboard-btn">🏠 Dashboard</a>
+
+</div>
+
+<!-- ✅ FORM -->
+<div class="form-container">
+
+<h2>➕ Add Fee Type</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Fee Name" required>
+    <input type="number" name="amount" placeholder="Amount" required>
+
+    <button type="submit">💾 Save</button>
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

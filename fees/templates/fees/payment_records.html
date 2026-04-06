@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment Records</title>
+
+<style>
+
+/* 🔥 BACKGROUND IMAGE */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: url("https://images.unsplash.com/photo-1509062522246-3755977927d7") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* DARK OVERLAY */
+.overlay{
+    background: rgba(0,0,0,0.75);
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* HEADING */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* TOP BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* BUTTON STYLE */
+a.button {
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* ADD */
+.add-btn {
+    background: #28a745;
+}
+.add-btn:hover {
+    background: #1e7e34;
+}
+
+/* BACK */
+.back-btn {
+    background: #5f9cff;
+}
+.back-btn:hover {
+    background: #3d7ee8;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #5f9cff;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+tr:hover {
+    background: #d1ecf1;
+}
+
+/* ACTION BUTTONS */
+.btn-view {
+    padding: 6px 12px;
+    background: #3498db;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-view:hover {
+    background: #2980b9;
+}
+
+.btn-print {
+    padding: 6px 12px;
+    background: #27ae60;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-print:hover {
+    background: #1e8449;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h2>💳 Payment Records</h2>
+
+<!-- ✅ TOP BUTTONS -->
+<div class="buttons">
+
+    <a href="{% url 'add_payment' %}" class="button add-btn">➕ Add Payment</a>
+
+    <a href="{% url 'dashboard' %}" class="button back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+<!-- ✅ TABLE -->
+<table>
+
+<tr>
+    <th>Student</th>
+    <th>Fee Type</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% for p in payments %}
+
+<tr>
+    <td>{{ p.student.name }}</td>
+    <td>{{ p.fee_type.name }}</td>
+    <td>₹{{ p.amount }}</td>
+    <td>{{ p.payment_date|date:"F j, Y" }}</td>
+    <td>
+
+        <div style="display:flex; gap:8px; justify-content:center;">
+
+            <a href="{% url 'view_slip' p.id %}" class="btn-view">
+                👁 View
+            </a>
+
+            <a href="{% url 'print_slip' p.id %}" class="btn-print">
+                🧾 Print
+            </a>
+
+        </div>
+
+    </td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="5" style="text-align:center;">No payments found.</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

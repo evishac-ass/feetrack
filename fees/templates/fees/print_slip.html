@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipt</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        .box {
+            border: 2px solid black;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body onload="window.print()">
+
+<div class="box">
+    <h2>Payment Receipt</h2>
+
+    <p><b>Student:</b> {{ payment.student.name }}</p>
+    <p><b>Fee Type:</b> {{ payment.fee_type.name }}</p>
+    <p><b>Amount:</b> ₹{{ payment.amount }}</p>
+    <p><b>Date:</b> {{ payment.payment_date }}</p>
+
+    <hr>
+    <p style="text-align:center;">Thank You</p>
+</div>
+
+</body>
+</html>

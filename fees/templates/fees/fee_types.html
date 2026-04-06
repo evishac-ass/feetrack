@@ -1,0 +1,179 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fee Types</title>
+
+<style>
+
+/* 🔥 BACKGROUND IMAGE */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url("https://images.unsplash.com/photo-1509062522246-3755977927d7") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* DARK OVERLAY */
+.overlay {
+    background: rgba(0, 0, 0, 0.75);
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* HEADING */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+/* BUTTONS */
+.top-buttons{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+/* ADD BUTTON */
+.add-btn{
+    background:#28a745;
+}
+.add-btn:hover{
+    background:#1e7e34;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    background:#5f9cff;
+}
+.back-btn:hover{
+    background:#3d7ee8;
+}
+
+/* TABLE */
+.table-box{
+    background: rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:10px;
+    width:80%;
+    margin:auto;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #5f9cff;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ACTION BUTTONS */
+.action a {
+    margin: 0 5px;
+    padding: 5px 10px;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+/* EDIT */
+.edit-btn{
+    background:#ffc107;
+}
+.edit-btn:hover{
+    background:#e0a800;
+}
+
+/* DELETE */
+.delete-btn{
+    background:#dc3545;
+}
+.delete-btn:hover{
+    background:#c82333;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .table-box{
+        width:95%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h2>💰 Fee Types</h2>
+
+<!-- ✅ TOP BUTTONS -->
+<div class="top-buttons">
+
+    <a href="{% url 'add_fee_type' %}" class="btn add-btn">➕ Add Fee Type</a>
+
+    <a href="{% url 'dashboard' %}" class="btn back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+<!-- ✅ TABLE -->
+<div class="table-box">
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Fee Name</th>
+    <th>Amount</th>
+    <th>Action</th>
+</tr>
+
+{% for f in fees %}
+
+<tr>
+    <td>{{ f.id }}</td>
+    <td>{{ f.name }}</td>
+    <td>₹{{ f.amount }}</td>
+    <td class="action">
+        <a href="{% url 'edit_fee_type' f.id %}" class="edit-btn">Edit</a>
+        <a href="{% url 'delete_fee_type' f.id %}" class="delete-btn">Delete</a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

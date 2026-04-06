@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fee Report</title>
+<style>
+/* 🌄 FULL PAGE BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: url("https://images.unsplash.com/photo-1573164574394-4a04f36d1f5e?auto=format&fit=crop&w=1470&q=80") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* 🌑 OVERLAY FOR READABILITY */
+.overlay {
+    background: rgba(0,0,0,0.6);
+    min-height: 100vh;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🏷️ CONTAINER CARD */
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 35px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 900px;
+}
+
+/* TITLE */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    text-shadow: 1px 1px #fff;
+}
+
+/* TOTAL FEES */
+.total-fees {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+th, td {
+    padding: 12px 15px;
+}
+
+th {
+    background-color: #2980b9;
+    color: white;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #d1ecf1;
+    cursor: pointer;
+}
+
+/* BACK BUTTON */
+a.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #c0392b;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    text-align: center;
+}
+
+a.back-btn:hover {
+    background-color: #e74c3c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    table, th, td {
+        font-size: 14px;
+    }
+    .container {
+        padding: 25px 15px;
+    }
+    a.back-btn {
+        width: 100%;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="overlay">
+    <div class="container">
+        <h2>💵 Fee Report</h2>
+
+        <div class="total-fees">
+            Total Fees Collected: ₹{{ total_fees }}
+        </div>
+
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Total</th>
+            </tr>
+            {% for student in student_fees %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>₹{{ student.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2" style="text-align:center;">No records found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

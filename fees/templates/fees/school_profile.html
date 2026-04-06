@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-box {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            color: #7f8c8d;
+            margin-top: 0;
+        }
+
+        .info {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .info p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #2980b9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #1f6690;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-box">
+
+    <!-- LOGO -->
+    <img src="{% static 'images/school logo.png' %}" class="logo">
+
+    <!-- SCHOOL NAME -->
+    <h1>Bright Future Public School</h1>
+    <h3>Empowering Students for a Bright Tomorrow</h3>
+
+    <hr>
+
+    <!-- SCHOOL DETAILS -->
+    <div class="info">
+        <p><b>Address:</b> No. 10, Main Road, Chennai</p>
+        <p><b>Phone:</b> +91 9876543210</p>
+        <p><b>Email:</b> brightfuture@gmail.com</p>
+        <p><b>Established:</b> 2010</p>
+        <p><b>Board:</b> State Board</p>
+        <p><b>Medium:</b> English</p>
+    </div>
+
+    <!-- BUTTON -->
+    <a href="{% url 'dashboard' %}" class="btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
